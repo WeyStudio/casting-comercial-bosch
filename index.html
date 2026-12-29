@@ -107,7 +107,7 @@ dialog img{width:100%;height:100%;min-height:0;object-fit:contain}
 <main id="cast"></main>
 <footer><div class="in">
 <div class="logos"><img src="bosch-blanco.png" alt="Bosch" width="509" height="110"><img src="logo-wey.png" alt="WEY Studio" width="190" height="96"></div>
-<p>Agencia Publimedia · Producción WEY Studio. Material para elegir el elenco: indiquen el número de opción por perfil.</p>
+<p>Agencia Publimedia · Producción WEY Studio. Material para elegir el elenco: indiquen el código de opción de cada perfil (A1, B2…).</p>
 <div class="big" aria-hidden="true">Bosch</div>
 </div></footer>
 <dialog id="lb" aria-label="Foto ampliada"><img id="lbi" alt=""><div class="ctl"><button id="prev">Anterior</button><button class="x" id="shut">Cerrar</button><button id="next">Siguiente</button></div></dialog>
@@ -142,12 +142,13 @@ const CAST=[
  {r:"cliente",id:"heriberto",m:1,n:"Heriberto Rodríguez",e:36,video:"h",also:["mecanico","Mecánico"],pos:["62% 40%","58% 15%","48% 15%"]},
  {r:"cliente",id:"lenin",m:1,n:"Lenin Saavedra",e:47,video:"v",pos:["49% 58%","48% 28%","52% 18%"]},
  {r:"extra",id:"moises",n:"Moisés Báez",e:15,video:"v",g:"1MQkH-txzH-azVUa1r4h-3zPhTCQet2qX",pos:["50% 30%","50% 15%","50% 25%"]}];
-/* Número de opción: uno por persona, en el orden en que aparecen. */
-const NUM={};ROLES.forEach(r=>CAST.filter(c=>c.r==r[0]).forEach(c=>{if(!NUM[c.id])NUM[c.id]=String(Object.keys(NUM).length+1).padStart(2,"0")}));
+/* Código de opción: una letra por perfil (A, B, C…) y número desde 1 dentro de cada perfil.
+   Un talento nuevo va al final de su perfil y no mueve los códigos de los demás. */
+const COD=c=>String.fromCharCode(65+ROLES.findIndex(r=>r[0]==c.r))+(CAST.filter(x=>x.r==c.r).indexOf(c)+1);
 
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const F=c=>c.f||[1,2,3];
-const pic=(c,i)=>`<button data-p="${c.id}" data-i="${i}" aria-label="Ampliar foto ${i} de la opción ${NUM[c.id]}, ${esc(c.n)}"><img loading="lazy" src="fotos/${c.id}-${i}.jpg" alt="${esc(c.n)}, foto ${i}" style="object-position:${c.pos[i-1]}"></button>`;
+const pic=(c,i)=>`<button data-p="${c.id}" data-i="${i}" aria-label="Ampliar foto ${i} de la opción ${COD(c)}, ${esc(c.n)}"><img loading="lazy" src="fotos/${c.id}-${i}.jpg" alt="${esc(c.n)}, foto ${i}" style="object-position:${c.pos[i-1]}"></button>`;
 const GH=/github\.io$/.test(location.hostname);
 const vid=c=>GH&&c.g?`<iframe loading="lazy" src="https://drive.google.com/file/d/${c.g}/preview" allow="autoplay; fullscreen" allowfullscreen title="Video de casting de ${esc(c.n)}"></iframe>`
  :c.m?`<video controls playsinline preload="none" poster="fotos/${c.pv||"v-"+c.id}.jpg" src="videos/${c.id}.mp4" aria-label="Video de casting de ${esc(c.n)}"></video>`
@@ -155,11 +156,11 @@ const vid=c=>GH&&c.g?`<iframe loading="lazy" src="https://drive.google.com/file/
  :pic(c,F(c)[0]);
 const RN=id=>String(ROLES.findIndex(r=>r[0]==id)+1).padStart(2,"0");
 const card=c=>`<article class="t ${c.video=="h"?"w":""}"><div class="in"><div class="main">${vid(c)}</div>
-<div class="info"><span class="num" aria-label="Opción ${NUM[c.id]}">${NUM[c.id]}</span><span class="tag">Opción ${NUM[c.id]} · ${esc(ROLES.find(r=>r[0]==c.r)[1])}</span>
+<div class="info"><span class="num" aria-label="Opción ${COD(c)}">${COD(c)}</span><span class="tag">Opción ${COD(c)} · ${esc(ROLES.find(r=>r[0]==c.r)[1])}</span>
 <div class="name"><h3>${esc(c.n)}</h3><div class="age">${c.e}<span>años</span></div></div>
 ${c.d?`<p class="avail"><b>Disponibilidad</b> ${esc(c.d)}. El resto de la semana no puede.</p>`:""}
 ${c.also?`<p class="also">También postula a <a href="#${c.also[0]}">${c.also[1]}</a></p>`:""}<div class="ph">${F(c).map(i=>pic(c,i)).join("")}</div></div></div></article>`;
-const people=Object.keys(NUM).length;
+const people=new Set(CAST.map(c=>c.id)).size;
 $("stats").innerHTML=[["1","Comercial master"],["2","Cápsulas para redes"],[String(people),"Talentos en propuesta"],[String(ROLES.length).padStart(2,"0"),"Perfiles"]].map(s=>`<div><strong>${s[0]}</strong><span>${s[1]}</span></div>`).join("");
 $("nav").innerHTML=ROLES.map(r=>`<a href="#${r[0]}">${r[1]}<b>${CAST.filter(c=>c.r==r[0]).length}</b></a>`).join("");
 $("cast").innerHTML=ROLES.map(r=>`<section id="${r[0]}"><div class="role"><div class="in"><span class="mono">[${RN(r[0])}]</span><h2>${r[1]}</h2><p>${r[2]}<small>${r[3]}</small></p></div></div>${CAST.filter(c=>c.r==r[0]).map(card).join("")}</section>`).join("");
