@@ -117,6 +117,7 @@ dialog img{width:100%;height:100%;min-height:0;object-fit:contain}
 /* PARA REUTILIZAR: edita estas dos listas.
    Talento: id = nombre de sus archivos (fotos/id-1.jpg, -2, -3 y videos/id.mp4). d: solo si no puede toda la semana.
    video: "v" vertical, "h" horizontal. m:1 = hay videos/id.mp4. g = id del video en Drive (reproductor de Drive en la página pública). pos: punto del rostro en cada foto.
+   oculto:1 = sacar de la presentación sin borrar sus datos (los demás mantienen su código).
    f (opcional): orden de las fotos, por número de archivo. Sin f: 1, 2, 3. */
 const ROLES=[
  ["clienta","Clienta","Segura, cálida y con sonrisa natural. Sabe lo que quiere y lo dice con una mirada.","Aparenta de 24 a 30 años. Comercial y cápsula 1."],
@@ -160,10 +161,10 @@ const card=c=>`<article class="t ${c.video=="h"?"w":""}"><div class="in"><div cl
 <div class="name"><h3>${esc(c.n)}</h3><div class="age">${c.e}<span>años</span></div></div>
 ${c.d?`<p class="avail"><b>Disponibilidad</b> ${esc(c.d)}. El resto de la semana no puede.</p>`:""}
 ${c.also?`<p class="also">También postula a <a href="#${c.also[0]}">${c.also[1]}</a></p>`:""}<div class="ph">${F(c).map(i=>pic(c,i)).join("")}</div></div></div></article>`;
-const people=new Set(CAST.map(c=>c.id)).size;
+const people=new Set(CAST.filter(c=>!c.oculto).map(c=>c.id)).size;
 $("stats").innerHTML=[["1","Comercial master"],["2","Cápsulas para redes"],[String(people),"Talentos en propuesta"],[String(ROLES.length).padStart(2,"0"),"Perfiles"]].map(s=>`<div><strong>${s[0]}</strong><span>${s[1]}</span></div>`).join("");
-$("nav").innerHTML=ROLES.map(r=>`<a href="#${r[0]}">${r[1]}<b>${CAST.filter(c=>c.r==r[0]).length}</b></a>`).join("");
-$("cast").innerHTML=ROLES.map(r=>`<section id="${r[0]}"><div class="role"><div class="in"><span class="mono">[${RN(r[0])}]</span><h2>${r[1]}</h2><p>${r[2]}<small>${r[3]}</small></p></div></div>${CAST.filter(c=>c.r==r[0]).map(card).join("")}</section>`).join("");
+$("nav").innerHTML=ROLES.map(r=>`<a href="#${r[0]}">${r[1]}<b>${CAST.filter(c=>c.r==r[0]&&!c.oculto).length}</b></a>`).join("");
+$("cast").innerHTML=ROLES.map(r=>`<section id="${r[0]}"><div class="role"><div class="in"><span class="mono">[${RN(r[0])}]</span><h2>${r[1]}</h2><p>${r[2]}<small>${r[3]}</small></p></div></div>${CAST.filter(c=>c.r==r[0]&&!c.oculto).map(card).join("")}</section>`).join("");
 let P="",I=1;const cur=()=>F(CAST.find(c=>c.id==P)),show=()=>{$("lbi").src=`fotos/${P}-${I}.jpg`;$("lbi").alt=CAST.find(c=>c.id==P).n+", foto "+I},go=d=>{const L=cur(),k=L.indexOf(I);I=L[(k+d+L.length)%L.length];show()};
 $("cast").addEventListener("click",e=>{const b=e.target.closest("button[data-p]");if(b){P=b.dataset.p;I=+b.dataset.i;show();$("lb").showModal()}});
 $("prev").onclick=()=>go(-1);$("next").onclick=()=>go(1);$("shut").onclick=()=>$("lb").close();
