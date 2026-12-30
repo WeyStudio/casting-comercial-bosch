@@ -117,7 +117,7 @@ dialog img{width:100%;height:100%;min-height:0;object-fit:contain}
 {
 /* PARA REUTILIZAR: edita estas dos listas.
    Talento: id = nombre de sus archivos (fotos/id-1.jpg, -2, -3 y videos/id.mp4). d: solo si no puede toda la semana.
-   video: "v" vertical, "h" horizontal. m:1 = hay videos/id.mp4. g = id del video en Drive (reproductor de Drive en la página pública). pos: punto del rostro en cada foto.
+   video: "v" vertical, "h" horizontal. m:1 = hay videos/id.mp4 (vf: otro nombre de video, si la persona tiene un video por perfil). g = id del video en Drive (reproductor de Drive en la página pública). pos: punto del rostro en cada foto.
    oculto:1 = sacar de la presentación sin borrar sus datos (los demás mantienen su código).
    f (opcional): orden de las fotos, por número de archivo. Sin f: 1, 2, 3. */
 const ROLES=[
@@ -136,10 +136,12 @@ const CAST=[
  {r:"tecnico",id:"jhon",n:"Jhon García",e:29,video:"v",g:"1vJlk-3i33tqQfH6lGPXCMFk1ZxHAADnE",pos:["48% 38%","48% 23%","48% 8%"]},
  {r:"tecnico",id:"mario",m:1,n:"Mario Aguirre",e:26,video:"v",f:[2,1,3],pv:"mario-2",pos:["43% 50%","38% 55%","38% 60%"]},
  {r:"tecnico",id:"pedro",n:"Pedro Mora",e:23,video:"h",g:"13Ctb7B1lIVlSktjXRkehHJsoptcJABBQ",pos:["50% 45%","48% 48%","44% 65%"]},
+ {r:"tecnico",id:"alvaro",m:1,vf:"alvaro-tecnico",n:"Álvaro Guzmán",e:25,video:"v",also:["mecanico","Mecánico"],f:[2,3,4],pos:["50% 15%","50% 30%","50% 20%","50% 30%"]},
  {r:"mecanico",id:"julio",n:"Julio Pezo",e:25,video:"h",g:"1FkZf8KEcLkOoL0sNoDBLAiI6wUi72div",pos:["51% 70%","55% 45%","42% 65%"]},
  {r:"mecanico",id:"heriberto",m:1,n:"Heriberto Rodríguez",e:36,video:"h",also:["cliente","Cliente"],pos:["62% 40%","58% 15%","48% 15%"]},
  {r:"mecanico",id:"josue",n:"Josué Galarza",e:25,video:"v",g:"1bRhr6z0CmAExibzq7jYbrpRm5CpcyMOv",pos:["51% 40%","51% 42%","52% 8%"]},
  {r:"mecanico",id:"stalin",m:1,n:"Stalin Pérez",e:44,video:"h",also:["cliente","Cliente"],f:[1],pos:["50% 18%"]},
+ {r:"mecanico",id:"alvaro",m:1,vf:"alvaro-mecanico",n:"Álvaro Guzmán",e:25,video:"v",also:["tecnico","Técnico de la marca"],f:[1,4,3],pos:["50% 15%","50% 30%","50% 20%","50% 30%"]},
  {r:"cliente",id:"marcos",n:"Marcos Michelena",e:34,video:"h",g:"1ZEyr2BsoVbHd2yAwgJvhbo7Bgfdwgrwb",pos:["45% 35%","42% 33%","44% 20%"]},
  {r:"cliente",id:"bryan",n:"Bryan Huc",e:30,video:"h",g:"1ymrd6Pm3hwD0coR_iPX7_Qw6EctLM4st",pos:["52% 60%","50% 8%","50% 5%"]},
  {r:"cliente",id:"heriberto",m:1,n:"Heriberto Rodríguez",e:36,video:"h",also:["mecanico","Mecánico"],pos:["62% 40%","58% 15%","48% 15%"]},
@@ -157,7 +159,7 @@ const F=c=>c.f||[1,2,3];
 const pic=(c,i)=>`<button data-p="${c.id}" data-i="${i}" aria-label="Ampliar foto ${i} de la opción ${COD(c)}, ${esc(c.n)}"><img loading="lazy" src="fotos/${c.id}-${i}.jpg" alt="${esc(c.n)}, foto ${i}" style="object-position:${c.pos[i-1]}"></button>`;
 const GH=/github\.io$/.test(location.hostname);
 const vid=c=>GH&&c.g?`<iframe loading="lazy" src="https://drive.google.com/file/d/${c.g}/preview" allow="autoplay; fullscreen" allowfullscreen title="Video de casting de ${esc(c.n)}"></iframe>`
- :c.m?`<video controls playsinline preload="none" poster="fotos/${c.pv||"v-"+c.id}.jpg" src="videos/${c.id}.mp4" aria-label="Video de casting de ${esc(c.n)}"></video>`
+ :c.m?`<video controls playsinline preload="none" poster="fotos/${c.pv||"v-"+(c.vf||c.id)}.jpg" src="videos/${c.vf||c.id}.mp4" aria-label="Video de casting de ${esc(c.n)}"></video>`
  :c.g?pic(c,F(c)[0])+`<a class="vlink" href="https://drive.google.com/file/d/${c.g}/view" target="_blank" rel="noopener">Ver video de casting</a>`
  :pic(c,F(c)[0]);
 const RN=id=>String(ROLES.findIndex(r=>r[0]==id)+1).padStart(2,"0");
