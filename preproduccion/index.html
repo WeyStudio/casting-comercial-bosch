@@ -182,7 +182,7 @@ dialog p{text-align:center;color:var(--soft);font-size:14px}
 <div class="strip" aria-hidden="true"><img src="fotos/t/urdesa-3689.jpg" alt=""><img src="fotos/t/urdesa-3693.jpg" alt=""><img src="fotos/t/urdesa-3702.jpg" alt=""><img src="fotos/t/costa-3713.jpg" alt=""><img src="fotos/t/urdesa-3705.jpg" alt=""><img src="fotos/t/segu-3730.jpg" alt=""></div>
 <div class="stats">
 <div><strong>03</strong><span>Locaciones de taller</span></div>
-<div><strong>01</strong><span>Locación de exteriores</span></div>
+<div><strong>02</strong><span>Opciones de exteriores</span></div>
 <div><strong>05</strong><span>Personajes con vestuario</span></div>
 <div><strong>01</strong><span>Jornada de rodaje</span></div>
 </div>
@@ -253,12 +253,19 @@ dialog p{text-align:center;color:var(--soft);font-size:14px}
 </div></section>
 
 <section class="block" id="loc-exteriores"><div class="in">
-<div class="head"><div><span class="tag">Locación 04 · Exteriores del comercial master</span><h3>Calle Numa Pompilio Llona<span class="where">Barrio Las Peñas, al pie del Cerro Santa Ana</span></h3></div><span class="badge">★ Sugerida por la agencia</span></div>
+<div class="head"><div><span class="tag">Locación 04 · Exteriores · Opción 1</span><h3>Calle Numa Pompilio Llona<span class="where">Barrio Las Peñas, al pie del Cerro Santa Ana</span></h3></div><span class="badge">★ Sugerida por la agencia</span></div>
 <div class="uses"><span>Escena A · Deja o recoge a su hijo</span><span>Escena B · Entrega el pedido a su cliente</span></div>
 <p class="soft" style="margin:0 0 18px">Calle de casas coloridas con ambiente residencial. Proponemos grabar aquí las dos escenas de exteriores, en puertas distintas de la misma calle, para optimizar la jornada.</p>
 <div class="gal" data-gal="n-ext"></div>
 <p class="disc">Imágenes referenciales.</p>
 <div class="note"><b>Nota</b><span>Se solicitarán permisos municipales. En esta locación se trabajará con equipo ligero.</span></div>
+</div></section>
+<section class="block" id="loc-aurora"><div class="in">
+<div class="head"><div><span class="tag">Locación 05 · Exteriores · Opción 2</span><h3>Casa en La Aurora<span class="where">Sector La Aurora</span></h3></div><span class="badge alt">Opción alternativa</span></div>
+<div class="uses"><span>Escena A · Deja o recoge a su hijo</span><span>Escena B · Emprendimiento y entrega del pedido</span></div>
+<p class="soft" style="margin:0 0 18px">La casa sirve para el emprendimiento de la clienta, con planos cerrados para que no se vea toda la fachada. La acera y los alrededores sirven para la escena en que deja o recoge a su hijo.</p>
+<div class="gal" data-gal="a-ext"></div>
+<p class="disc">Imágenes referenciales.</p>
 </div></section>
 
 <section class="block"><div class="in">
@@ -422,6 +429,7 @@ const G={
  "s-ext":["segu-3729","segu-3731|Fachada","segu-3730","segu-3732","segu-3733","segu-3734","segu-3735","segu-3736","segu-3738","segu-3739","segu-3740","segu-3741"],
  "s-int":["segu-3744","segu-3745","segu-3746"],
  "n-ext":["numa-1|v","numa-2|v","numa-3"],
+ "a-ext":["aurora-1|v","aurora-2"],
  "c-int":["costa-3719","costa-3720","costa-3721","costa-3722"]
 };
 const P=e=>{const [f,...r]=e.split("|");return{f,v:r.includes("v"),l:r.find(x=>x!=="v")||""}};
