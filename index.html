@@ -72,6 +72,7 @@ nav a:hover{border-color:var(--hot)}nav a b{font-family:"JetBrains Mono",monospa
 .age{flex:none;text-align:right;font-size:clamp(44px,5.6vw,76px);font-weight:300;line-height:.8;letter-spacing:-.05em}
 .age span{display:block;font-size:13px;font-weight:400;letter-spacing:0;color:var(--soft);margin-top:8px}
 .avail{display:flex;gap:10px;align-items:baseline;margin-top:16px;padding:12px 16px;border:1px solid rgba(255,90,31,.45);border-radius:12px;background:rgba(255,90,31,.07);font-size:15px}.avail b{color:var(--hot);font-weight:600;flex:none}
+.snote .in{padding-block:28px 40px}.snote p{display:flex;gap:12px;align-items:baseline;max-width:780px;font-size:15px;line-height:1.5;color:var(--soft)}.snote p b{flex:none;font-family:"JetBrains Mono",monospace;font-weight:400;font-size:12px;color:var(--hot);letter-spacing:.04em;text-transform:uppercase}
 .also{margin-top:14px;font-size:15px;color:var(--soft)}.also a{color:var(--ink);text-decoration-color:var(--hot);text-underline-offset:4px}
 .ph{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
 .ph button{border:0;padding:0;background:var(--card);border-radius:12px;overflow:hidden}
@@ -124,7 +125,7 @@ const ROLES=[
  ["tecnico","Técnico de la marca","Amable, prolijo y confiable. Atiende en mostrador y explica con calma.","Aparenta de 24 a 40 años. Comercial y cápsula 1."],
  ["mecanico","Mecánico","Expresivo, con buen timing de comedia. Quiere explicar y no lo dejan.","Aparenta de 24 a 40 años. Cápsula 2."],
  ["cliente","Cliente","Seguro y simpático, de pocas palabras. Tipo dueño de negocio o papá de familia.","Aparenta de 30 a 40 años. Comercial y cápsula 2."],
- ["extra","Joven extra","Papel de extra, sin diálogo: buena presencia y soltura.","Aparenta de 16 a 20 años. Comercial, aparición breve."]];
+ ["extra","Joven extra","Papel de extra, sin diálogo: buena presencia y soltura.","Aparenta de 16 a 20 años. Comercial, aparición breve.","Los talentos postularon para papeles principales. Si el cliente desea considerar a alguno como extra, lo consultaremos con el talento y quedará sujeto a su aceptación."]];
 const CAST=[
  {r:"clienta",id:"annays",n:"Annays Carvallo",e:29,video:"v",g:"1zoXDGL26XNHQEoBRh70OXdQ_jhxIhyS3",pos:["55% 27%","48% 27%","48% 24%"]},
  {r:"clienta",id:"nadia",m:1,n:"Nadia Solis",e:23,video:"h",g:"1vDIEJ9j3wWhEgH3UEiCkIKilU-8DbTjK",pos:["48% 40%","48% 40%","50% 15%"]},
@@ -165,7 +166,7 @@ ${c.also?`<p class="also">También postula a <a href="#${c.also[0]}">${c.also[1]
 const people=new Set(CAST.filter(c=>!c.oculto).map(c=>c.id)).size;
 $("stats").innerHTML=[["1","Comercial master"],["2","Cápsulas para redes"],[String(people),"Talentos en propuesta"],[String(ROLES.length).padStart(2,"0"),"Perfiles"]].map(s=>`<div><strong>${s[0]}</strong><span>${s[1]}</span></div>`).join("");
 $("nav").innerHTML=ROLES.map(r=>`<a href="#${r[0]}">${r[1]}<b>${CAST.filter(c=>c.r==r[0]&&!c.oculto).length}</b></a>`).join("");
-$("cast").innerHTML=ROLES.map(r=>`<section id="${r[0]}"><div class="role"><div class="in"><span class="mono">[${RN(r[0])}]</span><h2>${r[1]}</h2><p>${r[2]}<small>${r[3]}</small></p></div></div>${CAST.filter(c=>c.r==r[0]&&!c.oculto).map(card).join("")}</section>`).join("");
+$("cast").innerHTML=ROLES.map(r=>`<section id="${r[0]}"><div class="role"><div class="in"><span class="mono">[${RN(r[0])}]</span><h2>${r[1]}</h2><p>${r[2]}<small>${r[3]}</small></p></div></div>${CAST.filter(c=>c.r==r[0]&&!c.oculto).map(card).join("")}${r[4]?`<div class="snote"><div class="in"><p><b>Nota</b><span>${r[4]}</span></p></div></div>`:""}</section>`).join("");
 let P="",I=1;const cur=()=>F(CAST.find(c=>c.id==P)),show=()=>{$("lbi").src=`fotos/${P}-${I}.jpg`;$("lbi").alt=CAST.find(c=>c.id==P).n+", foto "+I},go=d=>{const L=cur(),k=L.indexOf(I);I=L[(k+d+L.length)%L.length];show()};
 $("cast").addEventListener("click",e=>{const b=e.target.closest("button[data-p]");if(b){P=b.dataset.p;I=+b.dataset.i;show();$("lb").showModal()}});
 $("prev").onclick=()=>go(-1);$("next").onclick=()=>go(1);$("shut").onclick=()=>$("lb").close();
