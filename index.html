@@ -140,11 +140,13 @@ const CAST=[
  {r:"tecnico",id:"pedro",n:"Pedro Mora",e:23,video:"h",g:"13Ctb7B1lIVlSktjXRkehHJsoptcJABBQ",pos:["50% 45%","48% 48%","44% 65%"]},
  {r:"tecnico",id:"alvaro",m:1,vf:"alvaro-tecnico",n:"Álvaro Guzmán",e:25,video:"v",also:["mecanico","Mecánico"],f:[2,3,4],pos:["50% 15%","50% 30%","50% 20%","50% 30%"]},
  {r:"tecnico",id:"pablo",n:"Pablo Medina",e:29,nt:"Tiene tatuajes en los antebrazos",video:"h",g:"1DJ0zblomdPspKTppsVpiFiSS1lNEmtds",pos:["50% 30%","50% 15%","50% 30%"]},
+ {r:"tecnico",id:"isaac",m:1,vf:"isaac-tecnico",n:"Isaac Herrera",e:25,video:"v",also:[["mecanico","Mecánico"],["cliente","Cliente"]],pos:["50% 40%","50% 15%","50% 15%"]},
  {r:"mecanico",id:"julio",n:"Julio Pezo",e:25,video:"h",g:"1FkZf8KEcLkOoL0sNoDBLAiI6wUi72div",pos:["51% 70%","55% 45%","42% 65%"]},
  {r:"mecanico",id:"heriberto",m:1,n:"Heriberto Rodríguez",e:36,video:"h",also:["cliente","Cliente"],pos:["62% 40%","58% 15%","48% 15%"]},
  {r:"mecanico",id:"josue",n:"Josué Galarza",e:25,video:"v",g:"1bRhr6z0CmAExibzq7jYbrpRm5CpcyMOv",pos:["51% 40%","51% 42%","52% 8%"]},
  {r:"mecanico",id:"stalin",m:1,n:"Stalin Pérez",e:44,video:"h",also:["cliente","Cliente"],f:[1],pos:["50% 18%"]},
  {r:"mecanico",id:"alvaro",m:1,vf:"alvaro-mecanico",n:"Álvaro Guzmán",e:25,video:"v",also:["tecnico","Técnico de la marca"],f:[1,4,3],pos:["50% 15%","50% 30%","50% 20%","50% 30%"]},
+ {r:"mecanico",id:"isaac",m:1,vf:"isaac-mecanico",n:"Isaac Herrera",e:25,video:"v",also:[["tecnico","Técnico de la marca"],["cliente","Cliente"]],pos:["50% 40%","50% 15%","50% 15%"]},
  {r:"cliente",id:"marcos",n:"Marcos Michelena",e:34,video:"h",g:"1ZEyr2BsoVbHd2yAwgJvhbo7Bgfdwgrwb",pos:["45% 35%","42% 33%","44% 20%"]},
  {r:"cliente",id:"bryan",n:"Bryan Huc",e:30,video:"h",g:"1ymrd6Pm3hwD0coR_iPX7_Qw6EctLM4st",pos:["52% 60%","50% 8%","50% 5%"]},
  {r:"cliente",id:"heriberto",m:1,n:"Heriberto Rodríguez",e:36,video:"h",also:["mecanico","Mecánico"],pos:["62% 40%","58% 15%","48% 15%"]},
@@ -153,6 +155,7 @@ const CAST=[
  {r:"cliente",id:"stalin",m:1,n:"Stalin Pérez",e:44,video:"h",also:["mecanico","Mecánico"],f:[1],pos:["50% 18%"]},
  {r:"cliente",id:"carlos",m:1,n:"Carlos Chávez",e:52,video:"h",pos:["50% 25%","50% 22%","50% 40%"]},
  {r:"cliente",id:"paul",m:1,n:"Paul Carrera",e:49,d:"Solo el viernes 8 de enero",video:"v",pos:["50% 30%","50% 20%","50% 45%"]},
+ {r:"cliente",id:"isaac",m:1,vf:"isaac-cliente",n:"Isaac Herrera",e:25,video:"v",also:[["tecnico","Técnico de la marca"],["mecanico","Mecánico"]],pos:["50% 40%","50% 15%","50% 15%"]},
  {r:"extra",id:"moises",n:"Moisés Báez",e:15,video:"v",g:"1MQkH-txzH-azVUa1r4h-3zPhTCQet2qX",pos:["50% 30%","50% 15%","50% 25%"]}];
 /* Código de opción: una letra por perfil (A, B, C…) y número desde 1 dentro de cada perfil.
    Un talento nuevo va al final de su perfil y no mueve los códigos de los demás. */
@@ -172,7 +175,7 @@ const card=c=>`<article class="t ${c.video=="h"?"w":""}"><div class="in"><div cl
 <div class="name"><h3>${esc(c.n)}</h3><div class="age">${c.e}<span>años</span></div></div>
 ${c.d?`<p class="avail"><b>Disponibilidad</b> ${esc(c.d)}. El resto de la semana no puede.</p>`:""}
 ${c.nt?`<p class="avail"><b>Nota</b> ${esc(c.nt)}</p>`:""}
-${c.also?`<p class="also">También postula a <a href="#${c.also[0]}">${c.also[1]}</a></p>`:""}<div class="ph">${F(c).map(i=>pic(c,i)).join("")}</div></div></div></article>`;
+${c.also?`<p class="also">También postula a ${(Array.isArray(c.also[0])?c.also:[c.also]).map(a=>`<a href="#${a[0]}">${a[1]}</a>`).join(" y ")}</p>`:""}<div class="ph">${F(c).map(i=>pic(c,i)).join("")}</div></div></div></article>`;
 const people=new Set(CAST.filter(c=>!c.oculto).map(c=>c.id)).size;
 $("stats").innerHTML=[["1","Comercial master"],["2","Cápsulas para redes"],[String(people),"Talentos en propuesta"],[String(ROLES.length).padStart(2,"0"),"Perfiles"]].map(s=>`<div><strong>${s[0]}</strong><span>${s[1]}</span></div>`).join("");
 $("nav").innerHTML=ROLES.map(r=>`<a href="#${r[0]}">${r[1]}<b>${CAST.filter(c=>c.r==r[0]&&!c.oculto).length}</b></a>`).join("");
